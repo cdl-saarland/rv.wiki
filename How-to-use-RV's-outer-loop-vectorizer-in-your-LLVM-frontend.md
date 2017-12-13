@@ -8,7 +8,7 @@ Add RV's outer-loop vectorizer to your pass pipeline with [rv::addOuterLoopVecto
 RV will vectorize arbitrary reducible control inside the outer loops you want to vectorize. However, every loop that shall be vectorized needs to be a simple counting loop. Further, the loop needs to have a [unique latch exit](https://github.com/cdl-saarland/rv/issues/10). That is, there is a unique latch block and the latch block contains the only loop exit of the loop.
 
 ### Vectorization metadata
-RV's outer-loop vectorizer relies on metadata hints to detect vectorizable loops. This is the same format used by Clang to communicate [vectorization hints](https://llvm.org/docs/LangRef.html#llvm-loop) to LLVM's loop vectorizer. The metadat has the following structure:
+RV's outer-loop vectorizer relies on metadata hints to detect vectorizable loops. This is the same format used by Clang to communicate [vectorization hints](https://llvm.org/docs/LangRef.html#llvm-loop) to LLVM's loop vectorizer. The metadata has the following structure:
 
     ; module level metadata
     !11 = distinct !{!11, !12, !13, !14}
@@ -35,3 +35,6 @@ RV can automatically use fast SIMD math functions of the [SLEEF vector math libr
 ### Reduction hints
 RV has an integrated reduction analysis for value reductions (data-typed header phi nodes).
 Use [rv::SetReductionHint(loopHeaderPhi, redKind)](https://github.com/cdl-saarland/rv/blob/master/include/rv/annotations.h) to set the reduction kind of a loop header phi. Reduction hints take precedence over automatic inference.
+
+### Support for critical sections
+[[Encoding critical sections for RV|Critical-sections]]
