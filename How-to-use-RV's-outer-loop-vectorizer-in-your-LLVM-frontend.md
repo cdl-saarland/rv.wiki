@@ -1,5 +1,3 @@
-# How to use RV's outer-loop vectorizer in your LLVM frontend
-
 RV ships with an outer loop vectorizer pass. The vectorizer pass needs loop metadata to detect vectorizable loops. We lay out the steps below.
 
 ### The outer-loop vectorizer pass
