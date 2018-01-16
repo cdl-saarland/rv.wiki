@@ -2,5 +2,6 @@
 
 [[Critical sections|Critical-sections]]
 
-[[Whole-Function Vectorization|Whole-Function-Vectorization]]
+[[Troubleshooting]]
 
+[[Whole-Function Vectorization|Whole-Function-Vectorization]]
