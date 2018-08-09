@@ -40,25 +40,25 @@ The vectorization factor used to vectorize this function (outer loop).
 
 ### WFV options
 - `// InputShape: <SIMD Shape Signature>`
-The SIMD Shape Signature is a list of vector shapes sepearted by the character "_". Every shape in the list defines the kind of shape the corresponding test function argument (the first, the second, ..) will have once the test function (foo) is vectorized. We explain the syntax of shapes below.
-It the test function returns a value, its shape can be defined by appending "r<Shape>" to the signature.
+The SIMD Shape Signature is a list of vector shapes sepearted by the character `_`. Every shape in the list defines the kind of shape the corresponding test function argument (the first, the second, ..) will have once the test function (foo) is vectorized. We explain the syntax of shapes below.
+It the test function returns a value, its shape can be defined by appending `r<Shape>` to the signature.
 
-For example, "U_TrU" refers to a test function that receives a uniform input as its first argument, a varying argument as its second argument and returns a uniform value again.
+For example, `U_TrU` refers to a test function that receives a uniform input as its first argument, a varying argument as its second argument and returns a uniform value again.
 rvTool will automatically create a SIMD declaration from the scalar function type of the test function and its SIMD shape signature.
 
 
 
-### Shape syntax for
+### Vector shape encoding
 `rvTool` implements a simple syntax to encode [Vector Shapes](https://github.com/cdl-saarland/rv/wiki/Vector-shape).
 Shapes consist of a base shape specifier, optionally followed by an alignment specifier.
 
-### base shape specifier
+#### Base shape specifier
 - `U` : uniform
 - `C` : contiguous
 - `T` : varying
 - `S<n>`: the value has an affine stride of <n> (single digit). For example, "S1" is equivalent to "C". "S0" is equivalent to "U".
 
-### alignment specifier
+#### Alignment specifier
 `a<n>` indicates that the alignment of the shape is `n`.
 
 For example, the alignment specifier "a4" indicates that the first lane will always have an alignment of "4". If the base shape is varying, every lane is an independent multiple of "4".
