@@ -17,7 +17,7 @@ The first line of the test case file is the configuration line, which specifies 
 In whole-function vectorization a scalar function is vectorized into a SIMD function declaration. In the test_rv setting this always means that the scalar function `foo` is vectorized into a declaration `foo_SIMD`. `rvTool` will automatically generate a canonical `foo_SIMD` declaration based on the provided vector shapes of the function's arguments. These shapes and the vectorization width are specified in the test case configuration line (see below).
 Test launchers for whole-function vectorization have to call both functions `foo` and `foo_SIMD` to check whether the `foo_SIMD` works as intended.
 
-## Outer-loop vectorization
+### Outer-loop vectorization
 Test launchers for outer-loop vectorization only call the function `foo` inf the test case. The test launchers output a hash code to `std::cerr`. A test passes in test_rv, if the launcher prints the same hash output for the scalar `foo` and `foo` with the first outer-loop vectorized (vectorization width is specified in the configuration line).
 
 
@@ -38,7 +38,7 @@ There are also profiling launchers when running test_rv in profiling mode.
 - `// Width: <Width>`
 The vectorization factor used to vectorize this function (outer loop).
 
-#### WFV options
+### WFV options
 - `// InputShape: <SIMD Shape Signature>`
 The SIMD Shape Signature is a list of vector shapes sepearted by the character "_". Every shape in the list defines the kind of shape the corresponding test function argument (the first, the second, ..) will have once the test function (foo) is vectorized. We explain the syntax of shapes below.
 It the test function returns a value, its shape can be defined by appending "r<Shape>" to the signature.
@@ -46,15 +46,19 @@ It the test function returns a value, its shape can be defined by appending "r<S
 For example, "U_TrU" refers to a test function that receives a uniform input as its first argument, a varying argument as its second argument and returns a uniform value again.
 rvTool will automatically create a SIMD declaration from the scalar function type of the test function and its SIMD shape signature.
 
-## Shape syntax
+
+
+### Shape syntax for
+`rvTool` implements a simple syntax to encode [Vector Shapes](https://github.com/cdl-saarland/rv/wiki/Vector-shape).
 Shapes consist of a base shape specifier, optionally followed by an alignment specifier.
 
 ### base shape specifier
-U : uniform
-C : contiguous
-T : varying
-S<n>: the value has an affine stride of <n> (single digit). For example, "S1" is equivalent to "C". "S0" is equivalent to "U".
+- `U` : uniform
+- `C` : contiguous
+- `T` : varying
+- `S<n>`: the value has an affine stride of <n> (single digit). For example, "S1" is equivalent to "C". "S0" is equivalent to "U".
 
 ### alignment specifier
-"a4" indicates that the first lane will always have an alignment of "4". If the base shape is varying, the alignment independelty applies to all lanes.
-For example, "S4a16" encodes a stride-4 affine shape where the first lane is always a multiple of "16".
+`a<n>` indicates that the alignment of the shape is `n`.
+
+For example, the alignment specifier "a4" indicates that the first lane will always have an alignment of "4". If the base shape is varying, every lane is an independent multiple of "4".
