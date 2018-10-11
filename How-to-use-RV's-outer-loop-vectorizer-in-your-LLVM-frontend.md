@@ -1,8 +1,7 @@
 RV ships with an outer loop vectorizer pass. The vectorizer pass needs loop metadata to detect vectorizable loops. We lay out the steps below.
 
 ### The outer-loop vectorizer pass
-Add RV's outer-loop vectorizer to your pass pipeline with [rv::addOuterLoopVectorizer(PM)](https://github.com/cdl-saarland/rv/blob/master/include/rv/passes.h).
-
+[rv::addRVPasses(PM)](https://github.com/cdl-saarland/rv/blob/master/include/rv/passes.h#L12) adds all of RV's vectorization passes to the pipeline including this one.
 
 ### Latch exit loops
 RV will vectorize arbitrary reducible control inside the outer loops you want to vectorize. However, every loop that shall be vectorized needs to be a simple counting loop. Further, the loop needs to have a [unique latch exit](https://github.com/cdl-saarland/rv/issues/10). That is, there is a unique latch block and the latch block contains the only loop exit of the loop.
