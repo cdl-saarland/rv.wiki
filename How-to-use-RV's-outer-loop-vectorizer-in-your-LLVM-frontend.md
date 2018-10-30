@@ -28,9 +28,6 @@ This metadata tells RV that the loop can be vectorized (`llvm.loop.vectorize.ena
 
 # Next steps: improved integration
 
-### SLEEF vector math
-RV can automatically use fast SIMD math functions of the [SLEEF vector math library](https://github.com/shibatch/sleef). To enable this feature, RV needs to know the SIMD ISA extensions that your target supports. This is done by setting the appropriate flags in the [rv::Config](https://github.com/cdl-saarland/rv/blob/master/include/rv/config.h) object that is passed to rv::addOuterLoopVectorizer(PM, config). For example, if your target is a machine with AVX2, set `config.useAVX2 = true`.
-
 ### Reduction hints
 RV has an integrated reduction analysis for value reductions (data-typed header phi nodes).
 Use [rv::SetReductionHint(loopHeaderPhi, redKind)](https://github.com/cdl-saarland/rv/blob/master/include/rv/annotations.h) to set the reduction kind of a loop header phi. Reduction hints take precedence over automatic inference.
